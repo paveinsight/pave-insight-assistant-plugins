@@ -1,10 +1,13 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pave-insight",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Explore automotive company, market, and vehicle data available to your PAVE Insight account.",
   "author": {
     "name": "PAVE Insight Ltd",
-    "url": "https://www.paveinsight.com"
+    "url": "https://www.paveinsight.com",
+    "email": "devops@paveinsight.com"
   },
-  "homepage": "https://www.paveinsight.com/data-integrations"
+  "homepage": "https://www.paveinsight.com/data-integrations",
+  "license": "MIT"
 }
