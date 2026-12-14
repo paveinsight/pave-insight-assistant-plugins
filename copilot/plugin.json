@@ -1,0 +1,10 @@
+{
+  "name": "pave-insight",
+  "version": "0.1.0",
+  "description": "Explore automotive company, market, and vehicle data available to your PAVE Insight account.",
+  "author": {
+    "name": "PAVE Insight Ltd",
+    "url": "https://www.paveinsight.com"
+  },
+  "homepage": "https://www.paveinsight.com/data-integrations"
+}

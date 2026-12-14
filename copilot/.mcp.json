@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "paveInsight": {
+      "type": "http",
+      "url": "https://www.paveinsight.com/api/v1/company/mcp",
+      "tools": [
+        "*"
+      ]
+    }
+  }
+}
