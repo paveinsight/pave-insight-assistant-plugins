@@ -1,6 +1,6 @@
 {
   "name": "pave-insight",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Connect Claude to the read-only PAVE Insight tools available to your account.",
   "author": {
     "name": "PAVE Insight Ltd",
