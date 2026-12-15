@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pave-insight",
-  "version": "0.1.1",
-  "description": "Explore automotive company, market, and vehicle data available to your PAVE Insight account.",
+  "version": "0.1.2",
+  "description": "Build sourced automotive market briefs from the company, market, and vehicle data available to your PAVE Insight account.",
   "author": {
     "name": "PAVE Insight Ltd",
     "url": "https://www.paveinsight.com",
