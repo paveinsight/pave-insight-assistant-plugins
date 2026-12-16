@@ -8,5 +8,6 @@
   },
   "homepage": "https://www.paveinsight.com/data-integrations",
   "privacyPolicyUrl": "https://www.paveinsight.com/pave/privacy-policy",
-  "displayName": "PAVE Insight"
+  "displayName": "PAVE Insight",
+  "icon": "./.claude-plugin/icon.png"
 }
