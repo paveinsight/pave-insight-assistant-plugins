@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pave-trailer-register-audit",
+  "version": "0.1.0",
+  "description": "Audit Dutch RDW O3 and O4 trailer register exports and explain how snapshot changes affect historical registration cohorts.",
+  "author": {
+    "name": "PAVE Insight Ltd",
+    "url": "https://www.paveinsight.com",
+    "email": "devops@paveinsight.com"
+  },
+  "homepage": "https://github.com/paveinsight/pave-insight-assistant-plugins/tree/main/copilot-trailer-audit",
+  "license": "MIT"
+}
