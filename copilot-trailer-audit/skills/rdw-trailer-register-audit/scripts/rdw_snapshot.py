@@ -48,7 +48,10 @@ def read_date(value: str, field: str, coverage: Counter) -> date | None:
     return None
 
 
-def read_snapshot(path: Path) -> tuple[dict[str, Trailer], Counter]:
+def read_snapshot(
+    path: Path, *, vehicle_keys: set[str] | None = None
+) -> tuple[dict[str, Trailer], Counter]:
+    """Read the heavy-trailer snapshot, or find selected keys across all rows."""
     trailers = {}
     coverage = Counter()
     with path.open(encoding="utf-8-sig", newline="") as stream:
@@ -68,25 +71,31 @@ def read_snapshot(path: Path) -> tuple[dict[str, Trailer], Counter]:
             plate, kind, make, category, first_admission, first_dutch_keeper_date = (
                 row[column].strip() for column in columns
             )
+            kind = " ".join(kind.split())
             vehicle_type = RDW_TRAILER_TYPES.get(kind.casefold())
             category = category.upper()
-            if vehicle_type is None:
-                coverage["rows_outside_rdw_trailer_vehicle_types"] += 1
-                if category in HEAVY_TRAILER_CLASSES:
-                    coverage["o3_o4_rows_with_unrecognised_vehicle_type"] += 1
-                continue
-            if category not in HEAVY_TRAILER_CLASSES:
-                coverage["trailer_rows_with_other_class" if category else "trailer_rows_without_class"] += 1
-                continue
             plate = plate.replace("-", "").replace(" ", "").upper()
+            if vehicle_keys is None:
+                if vehicle_type is None:
+                    coverage["rows_outside_rdw_trailer_vehicle_types"] += 1
+                    if category in HEAVY_TRAILER_CLASSES:
+                        coverage["o3_o4_rows_with_unrecognised_vehicle_type"] += 1
+                    continue
+                if category not in HEAVY_TRAILER_CLASSES:
+                    field = "trailer_rows_with_other_class" if category else "trailer_rows_without_class"
+                    coverage[field] += 1
+                    continue
+            elif plate not in vehicle_keys:
+                continue
             if not plate or plate in trailers:
                 raise ValueError(f"{path.name}: missing or duplicate trailer key at line {reader.line_num}")
             trailers[plate] = Trailer(
                 category,
-                vehicle_type,
+                vehicle_type or kind,
                 " ".join(make.upper().split()),
                 read_date(first_admission, "first_admission", coverage),
                 read_date(first_dutch_keeper_date, "first_dutch_keeper_date", coverage),
             )
-    coverage["o3_o4_rows"] = len(trailers)
+    if vehicle_keys is None:
+        coverage["o3_o4_rows"] = len(trailers)
     return trailers, coverage

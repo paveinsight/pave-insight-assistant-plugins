@@ -2,7 +2,7 @@
 
 Explain why a count of Dutch O3/O4 trailers changed between RDW vehicle-register exports. The audit follows each record across two snapshots and groups changes by EU class, Dutch vehicle type, make and first-registration dates. It also shows how missing or inconsistent dates limit the comparison.
 
-It runs locally with Python 3.10 or later, using public RDW CSV exports. A single export is enough to profile one registration cohort. Two exports reveal which records entered, left, or moved between groups. The script reports aggregate results and omits vehicle keys.
+It runs locally with Python 3.10 or later, using public RDW CSV exports. A single export is enough to profile one registration cohort. Two exports reveal which records entered, left, or moved between groups. The report distinguishes records that changed to or from classes outside O3/O4 from records that were absent from one export. The script reports aggregate results and omits vehicle keys.
 
 ## Try it in Copilot CLI
 

@@ -47,8 +47,43 @@ class TrailerAuditTest(unittest.TestCase):
         reasons = [row["reason"] for row in changes["transitions"]]
         self.assertIn(["category", "vehicle_type", "first_admission"], reasons)
         self.assertIn(["first_admission", "first_dutch_keeper_date"], reasons)
-        self.assertIn(["only_in_earlier_o3_o4_export"], reasons)
-        self.assertIn(["only_in_later_o3_o4_export"], reasons)
+        self.assertIn(["absent_from_later_export"], reasons)
+        self.assertIn(["absent_from_earlier_export"], reasons)
+        self.assertEqual(report["earlier"]["cohort_by_class"], {"O3": 2, "O4": 3})
+        self.assertEqual(report["current"]["cohort_by_class"], {"O3": 3, "O4": 4})
+        added_from_lower_class = next(
+            row for row in changes["transitions"] if row["reason"] == ["category"]
+        )
+        self.assertIsNone(added_from_lower_class["from"])
+        self.assertEqual(added_from_lower_class["earlier_record_outside_cohort"]["category"], "O2")
+        added_from_another_year = next(
+            row for row in changes["transitions"] if row["reason"] == ["first_admission", "first_dutch_keeper_date"]
+        )
+        self.assertEqual(added_from_another_year["earlier_record_outside_cohort"]["first_dutch_keeper_year"], 2026)
+
+    def test_distinguishes_reclassification_out_of_scope_from_a_missing_record(self):
+        with tempfile.TemporaryDirectory() as temp:
+            before = Path(temp, "before.csv")
+            current = Path(temp, "current.csv")
+            self.write_rows(
+                before,
+                ["CLASSCHANGE", "Oplegger", "Example", "O4", "20250101", "20250101"],
+                ["ABSENT", "Oplegger", "Example", "O4", "20250101", "20250101"],
+            )
+            self.write_rows(
+                current,
+                ["CLASSCHANGE", "Oplegger", "Example", "O2", "20250101", "20250101"],
+            )
+            result = self.audit(current, "--before", str(before), "--before-as-of", "2026-01-01")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        changes = json.loads(result.stdout)["changes"]
+        self.assertEqual(changes["left_cohort"], 2)
+        self.assertEqual(changes["net_change"], -2)
+        by_reason = {tuple(row["reason"]): row for row in changes["transitions"]}
+        self.assertEqual(by_reason[("category",)]["later_record_outside_cohort"]["category"], "O2")
+        self.assertIsNone(by_reason[("absent_from_later_export",)]["later_record_outside_cohort"])
+        self.assertNotIn("CLASSCHANGE", result.stdout)
+        self.assertNotIn("ABSENT", result.stdout)
 
     def test_counts_missing_categories_and_admission_evidence(self):
         result = self.audit(LATER)
