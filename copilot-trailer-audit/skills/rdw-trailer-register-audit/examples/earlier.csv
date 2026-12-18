@@ -1,0 +1,10 @@
+kenteken,voertuigsoort,merk,europese_voertuigcategorie,datum_eerste_toelating,datum_eerste_tenaamstelling_in_nederland
+ZTESTA,Aanhangwagen,Example North,O4,20250101,20250101
+ZTESTB,Aanhangwagen,Example North,O3,20241002,20250103
+ZTESTC,Autonome aanhangwagen,Example South,O4,20250303,20250303
+ZTESTD,Middenasaanhangwagen,Example North,O3,20250401,20250401
+ZTESTE,Oplegger,Example South,O4,20260101,20260101
+ZTESTF,Aanhangwagen,Example South,O4,,
+ZTESTG,Aanhangwagen,,O4,20250418,20250401
+ZTESTH,Aanhangwagen,Example North,O2,20250501,20250501
+ZTESTI,Aanhangwagen,Example South,,20250501,20250501

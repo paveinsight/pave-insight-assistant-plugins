@@ -4,6 +4,7 @@ Connect your assistant to the PAVE Insight data available to your account.
 
 - [Claude](claude)
 - [GitHub Copilot and VS Code](copilot)
+- [Dutch RDW trailer register audit for GitHub Copilot](copilot-trailer-audit)
 
 The plugin files are available under the [MIT License](LICENSE).
 
